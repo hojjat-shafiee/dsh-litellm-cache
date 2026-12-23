@@ -1,0 +1,17 @@
+# Local secrets and LiteLLM data
+.env
+.env.*
+!.env.example
+.credentials.yaml
+*.db
+*.sqlite
+*.sqlite3
+cache/
+litellm_logs/
+
+# Local development artifacts
+node_modules/
+dist/
+coverage/
+.DS_Store
+Thumbs.db

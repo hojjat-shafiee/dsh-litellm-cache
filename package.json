@@ -1,0 +1,15 @@
+{
+  "name": "@local/dsh-litellm-cache-route",
+  "version": "1.0.0",
+  "description": "Adds a LiteLLM local response-cache route to DeepSeek Harness. LiteLLM must be run and configured separately.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/hojjat-shafiee/dsh-litellm-cache.git" },
+  "type": "module",
+  "engines": { "dsh": "^0.3.0-rc.5" },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["cordis.patch.yml", "README.md", "LICENSE", "litellm-config.yaml", "locale/*.json", "icon.svg"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

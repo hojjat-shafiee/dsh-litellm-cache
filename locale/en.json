@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LiteLLM local response cache",
+    "description": "Adds a local-cache provider route in DSH for a separately run LiteLLM proxy. Exact-match response caching needs no embedding model. LiteLLM and upstream credentials must be configured separately; see the bundled README."
+  }
+}

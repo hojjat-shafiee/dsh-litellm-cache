@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible issue with the DSH/LiteLLM integration.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include API keys, private prompts, cached responses, or other sensitive data."
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DeepSeek Harness version
+      placeholder: 0.3.x
+    validations:
+      required: true
+  - type: input
+    id: litellm-version
+    attributes:
+      label: LiteLLM version
+      placeholder: Output of `litellm --version`
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Upstream provider and API protocol
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include sanitized config snippets only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs
+      description: Remove tokens, prompts, response bodies, hostnames, and personal data first.
+    validations:
+      required: false

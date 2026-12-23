@@ -1,0 +1,16 @@
+# LiteLLM local response-cache proxy example.
+# Replace the upstream model and environment variables for your provider.
+model_list:
+  - model_name: cached-model
+    litellm_params:
+      model: openai/REPLACE_WITH_UPSTREAM_MODEL
+      api_base: os.environ/UPSTREAM_BASE_URL
+      api_key: os.environ/UPSTREAM_API_KEY
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: local
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

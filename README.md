@@ -29,7 +29,7 @@ The bundle uses DSH's supported `@deepseek-ai/dsh-llm-pi-ai/provider` route. It 
 
 ## Prerequisites
 
-- A DSH installation compatible with this bundle (`0.3.0-rc.5` or later in the `0.3.x` range).
+- A DSH installation compatible with this bundle (`0.4.0-rc.2` through the `0.4.x` range).
 - Python and LiteLLM Proxy installed according to [LiteLLM's official quick start](https://docs.litellm.ai/docs/proxy/quick_start).
 - An upstream provider/model that LiteLLM supports. The supplied sample uses a compatible upstream; adapt it for another provider using its LiteLLM provider documentation.
 
@@ -74,6 +74,11 @@ In DSH, open **Plugins** > **Add plugin** and select this repository directory. 
 ### 4. Select and test the route
 
 In DSH **Models** settings, select the `local-cache` provider and `cached-model`. Start a test session and send an identical request twice. Confirm in LiteLLM logs/metrics that the second call is a cache hit. Do not assume a response is cached until the proxy reports it.
+
+
+### 5. View cache metrics
+
+The bundle adds a small badge beside the conversation composer. It reads plain-text metrics from `http://127.0.0.1:4000/metrics` and shows hit/miss counts when the proxy exposes matching metric names. Use **Settings** beside the badge to change the metrics URL and refresh interval. If the endpoint is unavailable or exposes different names, the badge reports that metrics are unavailable; it does not infer cache hits from model text.
 
 ## Customize the upstream
 

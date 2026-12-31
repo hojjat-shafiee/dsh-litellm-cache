@@ -1,5 +1,4 @@
-# Adds a distinct provider route through DSH's supported pi-ai provider-row seam.
-# The alias must match the LiteLLM config's model_name below.
+# LiteLLM provider route plus cache metrics badge.
 - insert:
     - id: llm-pi-ai-local-cache
       name: '@deepseek-ai/dsh-llm-pi-ai/provider'
@@ -14,3 +13,8 @@
             name: Cached model (LiteLLM)
             contextWindow: 32768
             maxTokens: 4096
+    - id: llm-pi-ai-cache-dashboard
+      name: '@local/dsh-litellm-cache-route'
+      config:
+        statsUrl: http://127.0.0.1:4000/metrics
+        refreshSeconds: 15

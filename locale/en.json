@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "LiteLLM local response cache",
-    "description": "Adds a local-cache provider route in DSH for a separately run LiteLLM proxy. Exact-match response caching needs no embedding model. LiteLLM and upstream credentials must be configured separately; see the bundled README."
+    "description": "Adds a local-cache provider route and a visual cache metrics badge in the conversation composer. Configure the LiteLLM metrics URL and refresh interval in plugin settings. Exact-match caching is performed by LiteLLM; this badge reads the configured metrics endpoint."
   }
 }

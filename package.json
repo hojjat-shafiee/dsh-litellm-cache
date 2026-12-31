@@ -1,15 +1,42 @@
 {
   "name": "@local/dsh-litellm-cache-route",
-  "version": "1.0.0",
-  "description": "Adds a LiteLLM local response-cache route to DeepSeek Harness. LiteLLM must be run and configured separately.",
+  "version": "1.1.0",
+  "description": "Adds a LiteLLM local response-cache route and an optional cache metrics badge to DeepSeek Harness.",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/hojjat-shafiee/dsh-litellm-cache.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hojjat-shafiee/dsh-litellm-cache.git"
+  },
   "type": "module",
-  "engines": { "dsh": "^0.3.0-rc.5" },
+  "engines": {
+    "dsh": ">=0.4.0-rc.2 <0.5.0"
+  },
   "exports": {
-    "./locale/*.json": "./locale/*.json",
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/en.json": "./locale/en.json",
     "./icon": "./icon.svg"
   },
-  "files": ["cordis.patch.yml", "README.md", "LICENSE", "litellm-config.yaml", "locale/*.json", "icon.svg"],
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "litellm-config.yaml",
+    "locale/en.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
 }
